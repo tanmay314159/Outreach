@@ -2,7 +2,11 @@
 
 Find B2B leads by describing what you need in plain language. Outreach searches Google Maps and the web for matching companies, reads their websites for contact details, scores each lead with the reasons shown, and drafts a personalised outreach email.
 
+![Outreach landing page: describe the buyer in one sentence and get the leads](docs/screenshots/landing.png)
+
 > "ceramic toilet sinks in Delhi" → 5 Delhi sanitaryware businesses, each with phone, email, address, Google rating and a score you can see the reasons for, in about 30 seconds.
+
+![Search results: scored leads with the reasons for each score, and the lead details panel with the score breakdown and contacts](docs/screenshots/results.png)
 
 ## Features
 

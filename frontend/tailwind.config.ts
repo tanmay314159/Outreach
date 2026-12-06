@@ -12,7 +12,13 @@ const config: Config = {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+  			display: ['var(--font-display)', 'var(--font-sans)', 'sans-serif'],
+  			label: ['var(--font-label)', 'ui-monospace', 'monospace']
+  		},
   		colors: {
+  			signal: 'var(--signal)',
   			background: 'var(--background)',
   			foreground: 'var(--foreground)',
   			card: {

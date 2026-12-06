@@ -90,20 +90,31 @@ export function loadPendingSearch(): { query: string | null; details: SearchDeta
   return { query: localStorage.getItem(PENDING_QUERY), details }
 }
 
-/** Remember a search so the home page opens with it filled in ("Edit & search again"). */
-export function savePrefill(query: string, details: SearchDetails) {
-  localStorage.setItem(PREFILL, JSON.stringify({ query, details }))
+export type Prefill = { query: string; details: SearchDetails; from?: "landing" }
+
+/**
+ * Remember a search so the search page opens with it filled in but not run
+ * ("Edit & search again", or a prompt typed on the landing page before signing in).
+ */
+export function savePrefill(query: string, details: SearchDetails, from?: Prefill["from"]) {
+  localStorage.setItem(PREFILL, JSON.stringify({ query, details, from }))
 }
 
-export function takePrefill(): { query: string; details: SearchDetails } | null {
+/** Read the saved search without removing it (the sign-in pages show it). */
+export function peekPrefill(): Prefill | null {
   const raw = localStorage.getItem(PREFILL)
   if (!raw) return null
-  localStorage.removeItem(PREFILL)
   try {
     return JSON.parse(raw)
   } catch {
     return null
   }
+}
+
+export function takePrefill(): Prefill | null {
+  const prefill = peekPrefill()
+  localStorage.removeItem(PREFILL)
+  return prefill
 }
 
 /** Build SearchInfo from an /extract or /query/{id}/responses payload. */
